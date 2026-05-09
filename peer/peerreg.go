@@ -45,6 +45,8 @@ func getPackageByPeerName(name string) string {
 		return "github.com/davyxu/cellnet/peer/gorillaws"
 	case "http.Connector", "http.Acceptor":
 		return "github.com/davyxu/cellnet/peer/http"
+	case "quic.Connector", "quic.Acceptor":
+		return "github.com/davyxu/cellnet/peer/quic"
 	case "redix.Connector":
 		return "github.com/davyxu/cellnet/peer/redix"
 	case "mysql.Connector":

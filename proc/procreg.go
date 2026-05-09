@@ -43,6 +43,8 @@ func getPackageByCodecName(name string) string {
 		return "github.com/davyxu/cellnet/proc/tcp"
 	case "udp.ltv":
 		return "github.com/davyxu/cellnet/proc/udp"
+	case "quic.ltv":
+		return "github.com/davyxu/cellnet/proc/quic"
 	default:
 		return "package/to/your/proc"
 	}

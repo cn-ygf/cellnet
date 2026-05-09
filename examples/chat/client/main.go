@@ -2,16 +2,17 @@ package main
 
 import (
 	"bufio"
+	"os"
+	"strings"
+
 	"github.com/davyxu/cellnet"
 	"github.com/davyxu/cellnet/examples/chat/proto"
 	"github.com/davyxu/cellnet/peer"
 	"github.com/davyxu/cellnet/proc"
 	"github.com/davyxu/golog"
-	"os"
-	"strings"
 
-	_ "github.com/davyxu/cellnet/peer/tcp"
-	_ "github.com/davyxu/cellnet/proc/tcp"
+	_ "github.com/davyxu/cellnet/peer/quic"
+	_ "github.com/davyxu/cellnet/proc/quic"
 )
 
 var log = golog.New("client")
@@ -41,11 +42,13 @@ func main() {
 	queue := cellnet.NewEventQueue()
 
 	// 创建一个tcp的连接器，名称为client，连接地址为127.0.0.1:8801，将事件投递到queue队列,单线程的处理（收发封包过程是多线程）
-	p := peer.NewGenericPeer("tcp.Connector", "client", "127.0.0.1:18801", queue)
+	p := peer.NewGenericPeer("quic.Connector", "client", "127.0.0.1:18801", queue)
+
+	p.(cellnet.QUICConnector).SetInsecureSkipVerify(true)
 
 	// 设定封包收发处理的模式为tcp的ltv(Length-Type-Value), Length为封包大小，Type为消息ID，Value为消息内容
 	// 并使用switch处理收到的消息
-	proc.BindProcessorHandler(p, "tcp.ltv", func(ev cellnet.Event) {
+	proc.BindProcessorHandler(p, "quic.ltv", func(ev cellnet.Event) {
 		switch msg := ev.Message().(type) {
 		case *cellnet.SessionConnected:
 			log.Debugln("client connected")
